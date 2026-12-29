@@ -2,39 +2,17 @@
 conftest.py
 -----------
 pytest reads this file automatically before running the tests.
-It contains things that ALL tests share:
-  1. The login details of the test user
-  2. A helper function to log in
-  3. Automatic screenshot when a test FAILS (saved in the "screenshots" folder)
+It takes a screenshot automatically when a test FAILS (saved in the "screenshots" folder).
+
+The login details and helper functions are in helpers.py.
 """
 
 import os
 import pytest
 
-# ---------------------------------------------------------------
-# 1. Test data (the demo website uses these public accounts)
-# ---------------------------------------------------------------
-USERNAME = "john_user"
-PASSWORD = "password"
-
 SCREENSHOT_FOLDER = "screenshots"
 
 
-# ---------------------------------------------------------------
-# 2. Helper: log in through the login page
-# ---------------------------------------------------------------
-def login(page, username, password):
-    """Open the login page, type the username and password, click 'Log in'."""
-    page.goto("/en/login")
-    page.fill("#username", username)
-    page.fill("#password", password)
-    page.click("button:has-text('Log in')")
-    page.wait_for_load_state()
-
-
-# ---------------------------------------------------------------
-# 3. Take a screenshot automatically when a test fails
-# ---------------------------------------------------------------
 @pytest.hookimpl(hookwrapper=True)
 def pytest_runtest_makereport(item, call):
     outcome = yield

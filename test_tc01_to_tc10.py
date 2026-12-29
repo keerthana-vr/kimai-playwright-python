@@ -12,7 +12,7 @@ How it works:
 
 import pytest
 from playwright.sync_api import Page, expect
-from conftest import login, USERNAME, PASSWORD
+from helpers import login, USERNAME, PASSWORD
 
 # Error box that Kimai shows on the login page
 LOGIN_ERROR = ".alert"
